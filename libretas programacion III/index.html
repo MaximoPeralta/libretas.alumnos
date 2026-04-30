@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Libreta de Calificaciones</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            padding: 20px;
+            text-align: center;
+        }
+        /* Contenedor del formulario */
+        #formulario {
+            background: white;
+            padding: 20px;
+            border: 1px solid #ccc;
+            display: inline-block;
+            text-align: left;
+            max-width: 500px;
+        }
+        input { margin-bottom: 10px; width: 95%; padding: 5px; }
+        
+        /* Estilo de la Libreta (Resultado) */
+        .libreta {
+            background: #fff;
+            border: 2px solid #333;
+            margin: 10px;
+            padding: 15px;
+            display: inline-block;
+            width: 250px;
+            vertical-align: top;
+            box-shadow: 3px 3px 5px gray;
+        }
+        .libreta h3 { border-bottom: 1px solid black; }
+        .boton-borrar { background: red; color: white; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <div id="formulario">
+        <h2>Registro de Notas</h2>
+        <label>Alumno:</label> <input type="text" id="nombre"> <br>
+        <label>Materia:</label> <input type="text" id="materia"> <br>
+        <label>Nota 1:</label> <input type="number" id="n1"> <br>
+        <label>Nota 2:</label> <input type="number" id="n2"> <br>
+        <label>Nota 3:</label> <input type="number" id="n3"> <br>
+        <button onclick="crearLibreta()">Generar Libreta</button>
+    </div>
+
+    <hr>
+    <div id="resultado"></div>
+
+    <script>
+        function crearLibreta() {
+            // 1. Obtener valores de los inputs
+            let nombre = document.getElementById('nombre').value;
+            let materia = document.getElementById('materia').value;
+            let n1 = parseFloat(document.getElementById('n1').value);
+            let n2 = parseFloat(document.getElementById('n2').value);
+            let n3 = parseFloat(document.getElementById('n3').value);
+
+            // 2. Calcular promedio
+            let promedio = (n1 + n2 + n3) / 3;
+
+            // 3. crear diseño de la libreta en HTML
+            let datosLibreta = `
+                <div class="libreta">
+                    <h3>${nombre}</h3>
+                    <p>Materia: ${materia}</p>
+                    <p>Notas: ${n1}, ${n2}, ${n3}</p>
+                    <p><b>Promedio: ${promedio.toFixed(2)}</b></p>
+                    <button class="boton-borrar" onclick="this.parentElement.remove()">Eliminar</button>
+                </div>
+            `;
+
+            // 4. Mostrarlo en la página
+            document.getElementById('resultado').innerHTML += datosLibreta;
+
+            // 5. Limpiar campos
+            document.getElementById('nombre').value = "";
+            document.getElementById('materia').value = "";
+            document.getElementById('n1').value = "";
+            document.getElementById('n2').value = "";
+            document.getElementById('n3').value = "";
+        }
+    </script>
+</body>
+</html>
